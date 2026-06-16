@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ไวยากรณ์จีน — 4 บทเรียน</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;700;900&family=Nunito:wght@400;700;800;900&display=swap');
+
+  :root {
+    --slide-w: 900px;
+    --slide-h: 560px;
+    --c1: #FF6B6B;  /* coral red */
+    --c2: #FFD93D;  /* sunny yellow */
+    --c3: #6BCB77;  /* mint green */
+    --c4: #4D96FF;  /* sky blue */
+    --c5: #C77DFF;  /* lavender */
+    --dark: #1a1a2e;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0f0f23;
+    font-family: 'Nunito', 'Noto Sans Thai', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 16px 60px;
+    gap: 0;
+  }
+
+  /* NAV */
+  .nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav-btn {
+    background: none;
+    border: 2px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.15); }
+  .nav-btn.active { background: #fff; color: #1a1a2e; border-color: #fff; }
+
+  /* SLIDE WRAPPER */
+  .slides-container { position: relative; width: var(--slide-w); max-width: 100%; }
+
+  .slide {
+    display: none;
+    width: var(--slide-w);
+    max-width: 100%;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .slide.active { display: block; }
+
+  /* ===== SLIDE 0: TITLE ===== */
+  .s0 {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: var(--slide-h);
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    text-align: center;
+    gap: 20px;
+  }
+  .s0 .emoji-row { font-size: 48px; letter-spacing: 8px; }
+  .s0 h1 {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 52px; font-weight: 900;
+    background: linear-gradient(90deg, #FF6B6B, #FFD93D, #6BCB77, #4D96FF, #C77DFF);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+  }
+  .s0 .sub {
+    font-size: 22px; color: rgba(255,255,255,0.7); font-weight: 600;
+  }
+  .s0 .topics {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 12px;
+  }
+  .topic-pill {
+    padding: 8px 20px; border-radius: 50px; font-size: 14px; font-weight: 800;
+    color: #fff;
+  }
+
+  /* ===== CONTENT SLIDES ===== */
+  .content-slide {
+    min-height: var(--slide-h);
+    display: flex !important;
+    flex-direction: column;
+  }
+  .slide-header {
+    padding: 24px 36px 18px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .lesson-badge {
+    font-size: 12px; font-weight: 900; letter-spacing: 0.1em;
+    padding: 4px 12px; border-radius: 50px;
+    color: rgba(0,0,0,0.7); text-transform: uppercase;
+  }
+  .slide-header h2 {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 26px; font-weight: 900; color: #fff;
+    line-height: 1.2;
+  }
+  .slide-body {
+    flex: 1; display: flex; gap: 0;
+  }
+  .col-left {
+    flex: 1.1; padding: 8px 28px 28px 36px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .col-right {
+    flex: 0.9; padding: 20px 28px 28px 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  /* Explanation blocks */
+  .explain-block {
+    background: rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 14px 18px;
+    color: rgba(255,255,255,0.9); font-size: 14.5px; line-height: 1.65;
+  }
+  .explain-block .label {
+    font-size: 11px; font-weight: 900; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 6px;
+    opacity: 0.7;
+  }
+  .explain-block .struct {
+    background: rgba(0,0,0,0.25);
+    border-radius: 10px; padding: 8px 12px; margin-top: 8px;
+    font-size: 14px; font-family: monospace; color: #FFD93D;
+  }
+  .warn-block {
+    border-radius: 14px; padding: 12px 16px;
+    font-size: 13.5px; font-weight: 700; line-height: 1.55;
+  }
+
+  /* Chinese big display */
+  .chinese-big {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 40px; font-weight: 900;
+    text-align: center; line-height: 1.2;
+  }
+  .pinyin { font-size: 14px; opacity: 0.7; text-align: center; margin-top: 2px; }
+  .meaning { font-size: 13px; font-weight: 700; text-align: center; margin-top: 4px; }
+
+  /* Example pill */
+  .example-row {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 10px 14px;
+  }
+  .ex-cn { font-family: 'Noto Sans SC', sans-serif; font-size: 18px; font-weight: 700; }
+  .ex-th { font-size: 12.5px; opacity: 0.7; }
+
+  /* ===== EXERCISE SLIDES ===== */
+  .exercise-slide {
+    min-height: var(--slide-h);
+    display: flex !important;
+    flex-direction: column;
+  }
+  .exercise-slide .slide-header { padding-bottom: 12px; }
+  .exercise-body { flex: 1; padding: 0 36px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .q-block {
+    background: rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 16px 20px;
+  }
+  .q-num {
+    font-size: 11px; font-weight: 900; letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 6px; opacity: 0.6; color: #fff;
+  }
+  .q-text {
+    font-size: 15px; color: #fff; font-weight: 700; line-height: 1.5; margin-bottom: 10px;
+  }
+  .q-text .cn { font-family: 'Noto Sans SC', sans-serif; font-size: 20px; }
+  .options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt {
+    padding: 7px 18px; border-radius: 50px; font-size: 14px; font-weight: 800;
+    cursor: pointer; border: 2px solid transparent; transition: all 0.18s; color: #fff;
+    font-family: 'Noto Sans SC', 'Nunito', sans-serif;
+  }
+  .opt:hover { transform: translateY(-2px); filter: brightness(1.2); }
+  .opt.correct { background: #6BCB77 !important; border-color: #6BCB77 !important; color: #fff; }
+  .opt.wrong { background: #FF6B6B !important; border-color: #FF6B6B !important; color: #fff;
+    animation: shake 0.4s; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}
+  }
+  .feedback {
+    font-size: 13px; margin-top: 8px; font-weight: 700; min-height: 18px; color: #FFD93D;
+  }
+  .score-bar {
+    background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 18px;
+    display: flex; align-items: center; justify-content: space-between; color: #fff;
+    font-size: 14px; font-weight: 700;
+  }
+  .score-val { font-size: 22px; font-weight: 900; }
+
+  /* ===== SLIDE COLORS ===== */
+  /* Lesson 1 – coral */
+  .l1 { background: linear-gradient(160deg, #3d0000 0%, #6b1a1a 40%, #2a0a2e 100%); }
+  .l1 .slide-header { background: rgba(255,107,107,0.2); }
+  .l1 .lesson-badge { background: var(--c1); }
+  .l1 .chinese-big { color: #FF9E9E; }
+  .l1 .ex-cn { color: #FF9E9E; }
+  .l1 .warn-block { background: rgba(255,107,107,0.15); border-left: 4px solid var(--c1); color: #ffbcbc; }
+
+  /* Lesson 2 – yellow */
+  .l2 { background: linear-gradient(160deg, #2a2000 0%, #4a3800 40%, #1a1a0a 100%); }
+  .l2 .slide-header { background: rgba(255,217,61,0.15); }
+  .l2 .lesson-badge { background: var(--c2); }
+  .l2 .chinese-big { color: #FFE57A; }
+  .l2 .ex-cn { color: #FFE57A; }
+  .l2 .warn-block { background: rgba(255,217,61,0.12); border-left: 4px solid var(--c2); color: #ffe98a; }
+
+  /* Lesson 3 – green */
+  .l3 { background: linear-gradient(160deg, #001a08 0%, #0a3018 40%, #001a10 100%); }
+  .l3 .slide-header { background: rgba(107,203,119,0.15); }
+  .l3 .lesson-badge { background: var(--c3); }
+  .l3 .chinese-big { color: #8EEAA0; }
+  .l3 .ex-cn { color: #8EEAA0; }
+  .l3 .warn-block { background: rgba(107,203,119,0.12); border-left: 4px solid var(--c3); color: #9fefb0; }
+
+  /* Lesson 4 – blue */
+  .l4 { background: linear-gradient(160deg, #00082a 0%, #0a1a4a 40%, #000f2a 100%); }
+  .l4 .slide-header { background: rgba(77,150,255,0.15); }
+  .l4 .lesson-badge { background: var(--c4); }
+  .l4 .chinese-big { color: #80B8FF; }
+  .l4 .ex-cn { color: #80B8FF; }
+  .l4 .warn-block { background: rgba(77,150,255,0.12); border-left: 4px solid var(--c4); color: #a0ccff; }
+
+  /* Exercises */
+  .ex1 { background: linear-gradient(160deg, #3d0000, #5a1010 50%, #2a0a2e 100%); }
+  .ex2 { background: linear-gradient(160deg, #2a2000, #3a2a00 50%, #1a1200 100%); }
+  .ex3 { background: linear-gradient(160deg, #001a08, #083020 50%, #001810 100%); }
+  .ex4 { background: linear-gradient(160deg, #00082a, #082040 50%, #000f28 100%); }
+
+  .ex1 .opt { background: rgba(255,107,107,0.2); border-color: rgba(255,107,107,0.4); }
+  .ex2 .opt { background: rgba(255,217,61,0.15); border-color: rgba(255,217,61,0.4); }
+  .ex3 .opt { background: rgba(107,203,119,0.15); border-color: rgba(107,203,119,0.4); }
+  .ex4 .opt { background: rgba(77,150,255,0.15); border-color: rgba(77,150,255,0.4); }
+
+  /* PAGINATION */
+  .pagination {
+    display: flex; align-items: center; gap: 12px; margin-top: 20px;
+    color: rgba(255,255,255,0.6); font-size: 14px; font-weight: 700;
+  }
+  .pag-btn {
+    background: rgba(255,255,255,0.12); border: none; color: #fff;
+    width: 44px; height: 44px; border-radius: 50%; font-size: 20px;
+    cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center;
+  }
+  .pag-btn:hover { background: rgba(255,255,255,0.25); }
+  .pag-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .dots { display: flex; gap: 6px; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25);
+    transition: all 0.2s; cursor: pointer;
+  }
+  .dot.active { background: #fff; width: 22px; border-radius: 4px; }
+
+  /* STRUCTURE TAG */
+  .struct-tag {
+    display: inline-block; border-radius: 8px; padding: 3px 10px;
+    font-size: 13px; font-weight: 800; margin: 2px;
+    font-family: 'Noto Sans SC', 'Nunito', sans-serif;
+  }
+  .tag-s { background: rgba(77,150,255,0.35); color: #a0ccff; }
+  .tag-v { background: rgba(107,203,119,0.35); color: #9fefb0; }
+  .tag-a { background: rgba(255,217,61,0.35); color: #ffe98a; }
+  .tag-n { background: rgba(199,125,255,0.35); color: #daa0ff; }
+  .tag-neg { background: rgba(255,107,107,0.35); color: #ffbcbc; }
+</style>
+</head>
+<body>
+
+<div class="nav" id="nav"></div>
+<div class="slides-container">
+
+  <!-- ===== TITLE ===== -->
+  <div class="slide s0 active" id="slide-0">
+    <div class="emoji-row">🐉📚✨</div>
+    <h1>ไวยากรณ์จีน<br>4 บทเรียน</h1>
+    <p class="sub">เรียนรู้โครงสร้างภาษาจีนกลาง ฉบับเด็กเข้าใจง่าย</p>
+    <div class="topics">
+      <span class="topic-pill" style="background:var(--c1)">些 xiē</span>
+      <span class="topic-pill" style="background:var(--c2);color:#1a1a2e">ประโยค adj.</span>
+      <span class="topic-pill" style="background:var(--c3);color:#1a1a2e">A 不 A?</span>
+      <span class="topic-pill" style="background:var(--c4)">的字词组</span>
+    </div>
+  </div>
+
+  <!-- ===== LESSON 1: 些 ===== -->
+  <div class="slide content-slide l1" id="slide-1">
+    <div class="slide-header">
+      <span class="lesson-badge">บทที่ 1</span>
+      <h2>คำลักษณนาม "些" (xiē) — จำนวนไม่เจาะจง</h2>
+    </div>
+    <div class="slide-body">
+      <div class="col-left">
+        <div class="explain-block">
+          <div class="label">ความหมาย</div>
+          <b style="color:#FF9E9E;font-size:16px;">些 = "บ้าง / จำนวนหนึ่ง / พวก..."</b><br>
+          ใช้เมื่อมีสิ่งของ <em>มากกว่า 1 ชิ้น</em> แต่ <em>ไม่ต้องการระบุจำนวนแน่ชัด</em>
+        </div>
+        <div class="explain-block">
+          <div class="label">โครงสร้างที่ใช้บ่อย</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+            <div class="example-row">
+              <span class="ex-cn">一些</span>
+              <div><div class="pinyin">yī xiē</div><div class="ex-th">จำนวนหนึ่ง / นิดหน่อย</div></div>
+            </div>
+            <div class="example-row">
+              <span class="ex-cn">这些</span>
+              <div><div class="pinyin">zhè xiē</div><div class="ex-th">พวกนี้</div></div>
+            </div>
+            <div class="example-row">
+              <span class="ex-cn">那些</span>
+              <div><div class="pinyin">nà xiē</div><div class="ex-th">พวกนั้น</div></div>
+            </div>
+            <div class="example-row">
+              <span class="ex-cn">哪些</span>
+              <div><div class="pinyin">nǎ xiē</div><div class="ex-th">พวกไหน? / อันไหนบ้าง?</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="chinese-big" style="font-size:72px;margin-top:8px;">些</div>
+        <div class="pinyin" style="font-size:20px;color:#FF9E9E;">xiē</div>
+        <div style="height:12px"></div>
+        <div class="warn-block">
+          ⚠️ <b>ข้อควรระวัง!</b><br><br>
+          "些" ใช้ได้กับ <b>一 เท่านั้น!</b><br><br>
+          ✅ <span style="font-family:'Noto Sans SC';font-size:18px;color:#6BCB77;">一些</span> ถูกต้อง<br>
+          ❌ <span style="font-family:'Noto Sans SC';font-size:18px;color:#FF6B6B;">两些 / 三些</span> ผิด!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 1 ===== -->
+  <div class="slide exercise-slide ex1" id="slide-2">
+    <div class="slide-header">
+      <span class="lesson-badge" style="background:#FF6B6B;">แบบฝึกหัด 1</span>
+      <h2 style="color:#fff;">些 xiē — ทดสอบความเข้าใจ</h2>
+    </div>
+    <div class="exercise-body">
+      <div class="score-bar">
+        <span>คะแนน</span><span class="score-val" id="score1">0 / 3</span>
+      </div>
+      <div class="q-block" id="q1a">
+        <div class="q-num">ข้อ 1</div>
+        <div class="q-text">เลือกประโยคที่ <b>ถูกต้อง</b></div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'wrong','q1a','❌ ผิด! 两些 ใช้ไม่ได้ 些 ใช้ได้กับ 一 เท่านั้น')">两些书</button>
+          <button class="opt" onclick="answer(this,'correct','q1a','✅ ถูกต้อง! 一些 + คำนาม ใช้ได้เลย')">一些书</button>
+          <button class="opt" onclick="answer(this,'wrong','q1a','❌ ผิด! 三些 ใช้ไม่ได้ 些 ใช้ได้กับ 一 เท่านั้น')">三些书</button>
+        </div>
+        <div class="feedback" id="q1a-fb"></div>
+      </div>
+      <div class="q-block" id="q1b">
+        <div class="q-num">ข้อ 2</div>
+        <div class="q-text"><span class="cn">这些</span> แปลว่าอะไร?</div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'wrong','q1b','❌ ผิด! 那些 = พวกนั้น')">พวกนั้น</button>
+          <button class="opt" onclick="answer(this,'wrong','q1b','❌ ผิด! 哪些 = พวกไหน')">พวกไหน?</button>
+          <button class="opt" onclick="answer(this,'correct','q1b','✅ ถูกต้อง! 这些 = พวกนี้')">พวกนี้</button>
+        </div>
+        <div class="feedback" id="q1b-fb"></div>
+      </div>
+      <div class="q-block" id="q1c">
+        <div class="q-num">ข้อ 3</div>
+        <div class="q-text">ต้องการถามว่า "อยากได้พวกไหน?" ควรใช้คำว่าอะไร?</div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'wrong','q1c','❌ ใกล้แล้ว! 那些 = พวกนั้น ไม่ใช่คำถาม')">那些</button>
+          <button class="opt" onclick="answer(this,'correct','q1c','✅ ถูกต้อง! 哪些 ใช้ถามว่า พวกไหน / อันไหนบ้าง')">哪些</button>
+          <button class="opt" onclick="answer(this,'wrong','q1c','❌ 一些 = จำนวนหนึ่ง ไม่ใช่คำถาม')">一些</button>
+        </div>
+        <div class="feedback" id="q1c-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LESSON 2: 形容词谓语句 ===== -->
+  <div class="slide content-slide l2" id="slide-3">
+    <div class="slide-header">
+      <span class="lesson-badge">บทที่ 2</span>
+      <h2>ประโยคคุณศัพท์เป็นภาคแสดง (形容词谓语句)</h2>
+    </div>
+    <div class="slide-body">
+      <div class="col-left">
+        <div class="explain-block">
+          <div class="label">หลักการ</div>
+          ในภาษาจีน <b>ไม่ต้องใช้ 是</b> เมื่อบรรยายลักษณะ!<br>
+          คำคุณศัพท์วางต่อประธานได้เลย<br>
+          <span style="color:#FF9E9E;font-size:13px;">⚠️ 我是忙 = ผิด! / 我很忙 = ถูก!</span>
+        </div>
+        <div class="explain-block">
+          <div class="label">โครงสร้างบอกเล่า</div>
+          <div class="struct">ประธาน + <span style="color:#FFD93D">很/非常/比较</span> + Adj.</div>
+          <div class="example-row" style="margin-top:8px;">
+            <span class="ex-cn">我很忙。</span>
+            <div><div class="pinyin">Wǒ hěn máng.</div><div class="ex-th">ฉันยุ่งมาก</div></div>
+          </div>
+        </div>
+        <div class="explain-block">
+          <div class="label">โครงสร้างปฏิเสธ</div>
+          <div class="struct">ประธาน + <span style="color:#FF9E9E">不</span> + Adj.</div>
+          <div class="example-row" style="margin-top:8px;">
+            <span class="ex-cn">我不忙。</span>
+            <div><div class="pinyin">Wǒ bù máng.</div><div class="ex-th">ฉันไม่ยุ่ง</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="chinese-big" style="font-size:52px;margin-top:4px;">
+          我很<span style="color:#FFE57A;">忙</span>
+        </div>
+        <div class="pinyin" style="font-size:16px;">Wǒ hěn máng</div>
+        <div class="meaning" style="color:rgba(255,255,255,0.7);">ฉันยุ่ง</div>
+        <div style="height:8px"></div>
+        <div class="warn-block">
+          💡 <b>เคล็ดลับ!</b><br><br>
+          ถ้า<b>ไม่มี</b>คำวิเศษณ์ขยาย เช่น 很<br>
+          ประโยคจะมีความหมาย<b>เชิงเปรียบเทียบ</b><br><br>
+          <span style="font-family:'Noto Sans SC';font-size:16px;color:#FFE57A;">这个汉字难。</span><br>
+          <span style="font-size:12px;">"อักษรนี้ยาก (กว่าอีกตัว)"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 2 ===== -->
+  <div class="slide exercise-slide ex2" id="slide-4">
+    <div class="slide-header">
+      <span class="lesson-badge" style="background:#FFD93D;color:#1a1a2e;">แบบฝึกหัด 2</span>
+      <h2 style="color:#fff;">ประโยคคุณศัพท์ — ทดสอบ</h2>
+    </div>
+    <div class="exercise-body">
+      <div class="score-bar">
+        <span>คะแนน</span><span class="score-val" id="score2">0 / 3</span>
+      </div>
+      <div class="q-block" id="q2a">
+        <div class="q-num">ข้อ 1</div>
+        <div class="q-text">ประโยค "เธอสวยมาก" ภาษาจีนพูดว่าอะไร?</div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'wrong','q2a','❌ ผิด! ไม่ต้องใช้ 是 ในประโยคนี้')">她是很漂亮。</button>
+          <button class="opt" onclick="answer(this,'correct','q2a','✅ ถูกต้อง! ประธาน + 很 + คุณศัพท์')">她很漂亮。</button>
+          <button class="opt" onclick="answer(this,'wrong','q2a','❌ ผิด! 不 ใช้ปฏิเสธ ไม่ใช่บอกเล่า')">她不漂亮。</button>
+        </div>
+        <div class="feedback" id="q2a-fb"></div>
+      </div>
+      <div class="q-block" id="q2b">
+        <div class="q-num">ข้อ 2</div>
+        <div class="q-text">ประโยคปฏิเสธ "ฉันไม่สูง" ภาษาจีนพูดว่าอะไร?</div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'correct','q2b','✅ ถูกต้อง! ปฏิเสธใช้ 不 + คุณศัพท์')">我不高。</button>
+          <button class="opt" onclick="answer(this,'wrong','q2b','❌ 我很高 แปลว่า ฉันสูงมาก ไม่ใช่ปฏิเสธ')">我很高。</button>
+          <button class="opt" onclick="answer(this,'wrong','q2b','❌ ผิด! ไม่ต้องใช้ 是 ในประโยคนี้')">我是不高。</button>
+        </div>
+        <div class="feedback" id="q2b-fb"></div>
+      </div>
+      <div class="q-block" id="q2c">
+        <div class="q-num">ข้อ 3</div>
+        <div class="q-text"><span class="cn">这个汉字难。</span> ประโยคนี้แฝงความหมายอะไร?</div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'wrong','q2c','❌ ลองคิดใหม่! ไม่มี 很 = ไม่ได้เน้นมากแค่ไหน')">อักษรนี้ยากมาก</button>
+          <button class="opt" onclick="answer(this,'correct','q2c','✅ ถูกต้อง! ไม่มีคำวิเศษณ์ = แฝงการเปรียบเทียบ')">อักษรนี้ยาก (กว่าตัวอื่น)</button>
+          <button class="opt" onclick="answer(this,'wrong','q2c','❌ ไม่ใช่! ประโยคนี้ไม่ได้ถาม')">อักษรนี้ยากไหม?</button>
+        </div>
+        <div class="feedback" id="q2c-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LESSON 3: 正反问句 ===== -->
+  <div class="slide content-slide l3" id="slide-5">
+    <div class="slide-header">
+      <span class="lesson-badge">บทที่ 3</span>
+      <h2>ประโยคคำถาม ยืนยัน-ปฏิเสธ (正反问句)</h2>
+    </div>
+    <div class="slide-body">
+      <div class="col-left">
+        <div class="explain-block">
+          <div class="label">หลักการ</div>
+          สร้างคำถามโดย <b>ไม่ต้องใช้ 吗</b><br>
+          แค่วางรูป <b>"กริยา + 不 + กริยา"</b> ก็ถามได้เลย!
+          <div class="struct" style="margin-top:8px;">A + 不 + A → คำถาม</div>
+        </div>
+        <div class="explain-block">
+          <div class="label">ตัวอย่าง</div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px;">
+            <div class="example-row">
+              <span class="ex-cn">是不是</span>
+              <div><div class="pinyin">shì bu shì</div><div class="ex-th">เป็นหรือไม่เป็น?</div></div>
+            </div>
+            <div class="example-row">
+              <span class="ex-cn">去不去</span>
+              <div><div class="pinyin">qù bu qù</div><div class="ex-th">ไปหรือไม่ไป?</div></div>
+            </div>
+            <div class="example-row">
+              <span class="ex-cn">忙不忙</span>
+              <div><div class="pinyin">máng bu máng</div><div class="ex-th">ยุ่งหรือไม่ยุ่ง?</div></div>
+            </div>
+            <div class="example-row">
+              <span class="ex-cn">好不好</span>
+              <div><div class="pinyin">hǎo bu hǎo</div><div class="ex-th">ดีหรือไม่ดี?</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-right">
+        <div style="text-align:center;padding:16px 0 8px;">
+          <div style="font-family:'Noto Sans SC';font-size:34px;font-weight:900;color:#8EEAA0;line-height:1.4;">
+            你去<span style="color:#FF9E9E;">不</span>去？
+          </div>
+          <div class="pinyin" style="font-size:16px;">Nǐ qù bu qù?</div>
+          <div class="meaning" style="color:rgba(255,255,255,0.7);font-size:14px;">คุณไปหรือไม่ไป?</div>
+        </div>
+        <div class="warn-block">
+          💡 <b>เทียบกับ 吗</b><br><br>
+          <span style="font-family:'Noto Sans SC';">你去吗？</span> — ใช้ 吗<br>
+          <span style="font-family:'Noto Sans SC';">你去不去？</span> — ใช้ A不A<br><br>
+          ทั้งสองหมายความเหมือนกัน แต่<br>A不A <b>ฟังดูเป็นธรรมชาติ</b>กว่าในบทสนทนา
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 3 ===== -->
+  <div class="slide exercise-slide ex3" id="slide-6">
+    <div class="slide-header">
+      <span class="lesson-badge" style="background:#6BCB77;color:#1a1a2e;">แบบฝึกหัด 3</span>
+      <h2 style="color:#fff;">A 不 A — ทดสอบ</h2>
+    </div>
+    <div class="exercise-body">
+      <div class="score-bar">
+        <span>คะแนน</span><span class="score-val" id="score3">0 / 3</span>
+      </div>
+      <div class="q-block" id="q3a">
+        <div class="q-num">ข้อ 1</div>
+        <div class="q-text">จะถามว่า "ดีหรือไม่ดี?" ใช้รูปแบบ A不A อย่างไร?</div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'wrong','q3a','❌ 好吗 ใช้ 吗 ไม่ใช่ A不A')">好吗？</button>
+          <button class="opt" onclick="answer(this,'correct','q3a','✅ ถูกต้อง! 好不好 คือ รูปแบบ A不A ของ 好')">好不好？</button>
+          <button class="opt" onclick="answer(this,'wrong','q3a','❌ ผิดโครงสร้าง! ต้องเป็น 好不好 ไม่ใช่แบบนี้')">不好好？</button>
+        </div>
+        <div class="feedback" id="q3a-fb"></div>
+      </div>
+      <div class="q-block" id="q3b">
+        <div class="q-num">ข้อ 2</div>
+        <div class="q-text"><span class="cn">你是不是学生？</span> ประโยคนี้ถามว่าอะไร?</div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'wrong','q3b','❌ ไม่ใช่ 是 ที่นี่ไม่ได้แปลว่า ชอบ')">คุณชอบนักเรียนไหม?</button>
+          <button class="opt" onclick="answer(this,'correct','q3b','✅ ถูกต้อง! 是不是学生 = เป็นนักเรียนหรือเปล่า?')">คุณเป็นนักเรียนหรือเปล่า?</button>
+          <button class="opt" onclick="answer(this,'wrong','q3b','❌ ไม่ถูกต้อง นี่คือคำถามไม่ใช่ปฏิเสธ')">คุณไม่ใช่นักเรียน</button>
+        </div>
+        <div class="feedback" id="q3b-fb"></div>
+      </div>
+      <div class="q-block" id="q3c">
+        <div class="q-num">ข้อ 3</div>
+        <div class="q-text">ข้อใดใช้ A不A ได้ถูกต้อง?</div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'wrong','q3c','❌ ผิด! ต้องเป็น 忙不忙 ไม่ใช่ 不忙忙')">不忙忙？</button>
+          <button class="opt" onclick="answer(this,'wrong','q3c','❌ ผิด! 吗 กับ A不A ใช้ด้วยกันไม่ได้')">忙不忙吗？</button>
+          <button class="opt" onclick="answer(this,'correct','q3c','✅ ถูกต้อง! 忙不忙 = ยุ่งหรือไม่ยุ่ง?')">忙不忙？</button>
+        </div>
+        <div class="feedback" id="q3c-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LESSON 4: 的字词组 ===== -->
+  <div class="slide content-slide l4" id="slide-7">
+    <div class="slide-header">
+      <span class="lesson-badge">บทที่ 4</span>
+      <h2>วลีที่ใช้ "的" — กลายร่างเป็นคำนาม (的字词组)</h2>
+    </div>
+    <div class="slide-body">
+      <div class="col-left">
+        <div class="explain-block">
+          <div class="label">หลักการ</div>
+          <b style="color:#80B8FF;">的</b> นอกจากแปลว่า "ของ" แล้ว<br>
+          เมื่อวางหลังคำอื่น จะ<b>กลายเป็นคำนาม</b>ทันที<br>
+          <span style="font-size:12.5px;color:rgba(255,255,255,0.6);">(ละคำนามที่เข้าใจตรงกันไว้)</span>
+          <div class="struct" style="margin-top:8px;">คำ / วลี + 的 → คำนาม</div>
+        </div>
+        <div class="explain-block">
+          <div class="label">ตัวอย่าง</div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-top:4px;">
+            <div class="example-row">
+              <span class="ex-cn">谁的</span>
+              <div><div class="pinyin">shéi de</div><div class="ex-th">ของใคร?</div></div>
+            </div>
+            <div class="example-row">
+              <span class="ex-cn">我的</span>
+              <div><div class="pinyin">wǒ de</div><div class="ex-th">ของฉัน (ละของไว้)</div></div>
+            </div>
+            <div class="example-row">
+              <span class="ex-cn">新的</span>
+              <div><div class="pinyin">xīn de</div><div class="ex-th">อันใหม่</div></div>
+            </div>
+            <div class="example-row">
+              <span class="ex-cn">旧的</span>
+              <div><div class="pinyin">jiù de</div><div class="ex-th">อันเก่า</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-right">
+        <div style="text-align:center;padding:10px 0;">
+          <div class="chinese-big" style="font-size:44px;">
+            我要<span style="color:#80B8FF;">新的</span>
+          </div>
+          <div class="pinyin" style="font-size:15px;">Wǒ yào xīn de</div>
+          <div class="meaning" style="font-size:13px;color:rgba(255,255,255,0.6);">ฉันเอาอันใหม่</div>
+        </div>
+        <div class="warn-block">
+          💬 <b>บทสนทนาตัวอย่าง</b><br><br>
+          A: 这是谁的书？<br>
+          <span style="font-size:12px;opacity:0.7;">นี่หนังสือของใคร?</span><br><br>
+          B: <span style="font-family:'Noto Sans SC';font-size:18px;color:#80B8FF;">我的。</span><br>
+          <span style="font-size:12px;opacity:0.7;">ของฉัน (ไม่ต้องพูดซ้ำว่า 我的书)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 4 ===== -->
+  <div class="slide exercise-slide ex4" id="slide-8">
+    <div class="slide-header">
+      <span class="lesson-badge" style="background:#4D96FF;">แบบฝึกหัด 4</span>
+      <h2 style="color:#fff;">的字词组 — ทดสอบ</h2>
+    </div>
+    <div class="exercise-body">
+      <div class="score-bar">
+        <span>คะแนน</span><span class="score-val" id="score4">0 / 3</span>
+      </div>
+      <div class="q-block" id="q4a">
+        <div class="q-num">ข้อ 1</div>
+        <div class="q-text">เพื่อนถามว่า "ชอบอันไหน?" ตอบว่า "อันใหม่" ควรพูดว่าอะไร?</div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'wrong','q4a','❌ 新书 ต้องระบุคำนาม ซึ่งซ้ำโดยไม่จำเป็น')">新书</button>
+          <button class="opt" onclick="answer(this,'correct','q4a','✅ ถูกต้อง! 新的 = อันใหม่ ใช้ 的 ละคำนามไว้')">新的</button>
+          <button class="opt" onclick="answer(this,'wrong','q4a','❌ 我新 ผิดโครงสร้าง ต้องมี 的')">我新</button>
+        </div>
+        <div class="feedback" id="q4a-fb"></div>
+      </div>
+      <div class="q-block" id="q4b">
+        <div class="q-num">ข้อ 2</div>
+        <div class="q-text"><span class="cn">这是我的。</span> ประโยคนี้หมายความว่าอะไร?</div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'wrong','q4b','❌ ใกล้แล้ว! แต่ประโยคนี้ไม่ได้ถาม')">นี่ของใคร?</button>
+          <button class="opt" onclick="answer(this,'correct','q4b','✅ ถูกต้อง! 我的 ที่นี่ = ของฉัน (ละคำนามไว้)')">นี่ของฉัน</button>
+          <button class="opt" onclick="answer(this,'wrong','q4b','❌ 我的 ไม่ได้แปลว่า ของฉันสวย')">ฉันสวย</button>
+        </div>
+        <div class="feedback" id="q4b-fb"></div>
+      </div>
+      <div class="q-block" id="q4c">
+        <div class="q-num">ข้อ 3</div>
+        <div class="q-text">ข้อใดเป็นการใช้ 的字词组 ที่ถูกต้อง?</div>
+        <div class="options">
+          <button class="opt" onclick="answer(this,'wrong','q4c','❌ 大的书 ถูกต้องแต่นี่ไม่ใช่ 的字词组 เพราะยังมีคำนามอยู่')">大的书</button>
+          <button class="opt" onclick="answer(this,'wrong','q4c','❌ ผิด! 的大 ลำดับกลับกัน ต้องเป็น 大的')">的大</button>
+          <button class="opt" onclick="answer(this,'correct','q4c','✅ ถูกต้อง! 大的 = อันใหญ่ ละคำนามไว้ คือ 的字词组')">大的</button>
+        </div>
+        <div class="feedback" id="q4c-fb"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end slides-container -->
+
+<div class="pagination">
+  <button class="pag-btn" id="prev-btn" onclick="navigate(-1)" disabled>◀</button>
+  <div class="dots" id="dots"></div>
+  <button class="pag-btn" id="next-btn" onclick="navigate(1)">▶</button>
+</div>
+
+<script>
+  const totalSlides = 9;
+  let current = 0;
+
+  // Score tracking
+  const scores = {1:0, 2:0, 3:0, 4:0};
+  const maxScores = {1:3, 2:3, 3:3, 4:3};
+  const answered = {};
+
+  function buildNav() {
+    const nav = document.getElementById('nav');
+    const labels = ['🏠 หน้าแรก','📖 บทที่ 1','✏️ ฝึก 1','📖 บทที่ 2','✏️ ฝึก 2','📖 บทที่ 3','✏️ ฝึก 3','📖 บทที่ 4','✏️ ฝึก 4'];
+    labels.forEach((l,i) => {
+      const b = document.createElement('button');
+      b.className = 'nav-btn' + (i===0?' active':'');
+      b.textContent = l;
+      b.onclick = () => goTo(i);
+      nav.appendChild(b);
+    });
+  }
+
+  function buildDots() {
+    const c = document.getElementById('dots');
+    for(let i=0;i<totalSlides;i++){
+      const d = document.createElement('div');
+      d.className = 'dot' + (i===0?' active':'');
+      d.onclick = () => goTo(i);
+      c.appendChild(d);
+    }
+  }
+
+  function goTo(n) {
+    document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+    document.getElementById('slide-'+n).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',i===n));
+    document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===n));
+    document.getElementById('prev-btn').disabled = n===0;
+    document.getElementById('next-btn').disabled = n===totalSlides-1;
+    current = n;
+  }
+
+  function navigate(dir) { goTo(current+dir); }
+
+  // Quiz logic
+  function answer(btn, result, qId, feedback) {
+    if (answered[qId]) return;
+    answered[qId] = true;
+
+    // Determine which lesson
+    const lessonMap = {'q1a':1,'q1b':1,'q1c':1,'q2a':2,'q2b':2,'q2c':2,'q3a':3,'q3b':3,'q3c':3,'q4a':4,'q4b':4,'q4c':4};
+    const lesson = lessonMap[qId];
+
+    btn.classList.add(result);
+    document.getElementById(qId+'-fb').textContent = feedback;
+
+    // Disable all options in this q
+    document.querySelectorAll('#'+qId+' .opt').forEach(o=>{
+      o.style.pointerEvents='none';
+      o.style.opacity = o===btn ? '1' : '0.4';
+    });
+
+    if(result==='correct') {
+      scores[lesson]++;
+      // Highlight correct
+    }
+    document.getElementById('score'+lesson).textContent = scores[lesson]+' / '+maxScores[lesson];
+  }
+
+  buildNav();
+  buildDots();
+</script>
+</body>
+</html>
